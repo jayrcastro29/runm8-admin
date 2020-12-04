@@ -1,28 +1,24 @@
 <template>
-  <div id="app">
-    <img alt="Vue logo" src="./assets/logo.png">
-    <HelloWorld msg="Welcome to Your Vue.js App"/>
-  </div>
+  <v-app id='app'>
+    <div class="mx-0 d-flex flex">
+      <!-- <router-view name="sidebar"/> -->
+      <!-- <div v-if="!sidebar" class='pt-7 pt-sm-12 mt-12 mt-sm-5 pt-md-0 ma-md-9' fluid>
+        <router-view name="headerbtn"/>
+        <router-view />
+      </div> -->
+      <router-view class="w-100 "/>
+    </div>
+  </v-app>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
-
 export default {
-  name: 'App',
-  components: {
-    HelloWorld
-  }
+  props: ['sidebar'],
 }
 </script>
 
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
+<style scoped>
+  @import './assets/styles/fonts.css';
+  /* @import './assets/styles/colors.css';
+  @import './assets/styles/sizes.css'; */
 </style>

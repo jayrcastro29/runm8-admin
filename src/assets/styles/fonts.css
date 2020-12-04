@@ -1,0 +1,101 @@
+@font-face {
+  font-family: poppins-black;
+  src: url('../fonts/Poppins-Black.ttf');
+}
+
+@font-face {
+  font-family: poppins-black-italic;
+  src: url('../fonts/Poppins-BlackItalic.ttf');
+}
+
+@font-face {
+  font-family: poppins-bold;
+  src: url('../fonts/Poppins-Bold.ttf');
+}
+
+@font-face {
+  font-family: poppins-bold-italic;
+  src: url('../fonts/Poppins-BoldItalic.ttf');
+}
+
+@font-face {
+  font-family: poppins-extra-bold;
+  src: url('../fonts/Poppins-ExtraBold.ttf');
+}
+
+@font-face {
+  font-family: poppins-extra-bold-italic;
+  src: url('../fonts/Poppins-ExtraBoldItalic.ttf');
+}
+
+@font-face {
+  font-family: poppins-extra-light;
+  src: url('../fonts/Poppins-ExtraLight.ttf');
+}
+
+@font-face {
+  font-family: poppins-italic;
+  src: url('../fonts/Poppins-Italic.ttf');
+}
+
+@font-face {
+  font-family: poppins-light;
+  src: url('../fonts/Poppins-Light.ttf');
+}
+
+@font-face {
+  font-family: poppins-light-italic;
+  src: url('../fonts/Poppins-LightItalic.ttf');
+}
+
+@font-face {
+  font-family: poppins-medium;
+  src: url('../fonts/Poppins-Medium.ttf');
+}
+
+@font-face {
+  font-family: poppins-medium-italic;
+  src: url('../fonts/Poppins-MediumItalic.ttf');
+}
+
+@font-face {
+  font-family: poppins-regular;
+  src: url('../fonts/Poppins-Regular.ttf');
+}
+
+@font-face {
+  font-family: poppins-semi-bold;
+  src: url('../fonts/Poppins-SemiBold.ttf');
+}
+
+@font-face {
+  font-family: poppins-semi-bold-italic;
+  src: url('../fonts/Poppins-SemiBoldItalic.ttf');
+}
+
+@font-face {
+  font-family: poppins-thin;
+  src: url('../fonts/Poppins-Thin.ttf');
+}
+
+@font-face {
+  font-family: poppins-thin-italic;
+  src: url('../fonts/Poppins-ThinItalic.ttf');
+}
+
+@font-face {
+  font-family: stanwickDemoCaligraphy-8MOdM;
+  src: url('../fonts/StanwickDemoCaligraphy-8MOdM.ttf');
+}
+
+.poppins-regular{
+  font-family: 'poppins-regular';
+}
+
+.poppins-bold{
+  font-family: 'poppins-bold';
+}
+
+.montserrat-regular{
+  font-family: 'montserrat-regular';
+}

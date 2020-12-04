@@ -1,0 +1,49 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap'); */
+
+@import './fonts.css';
+
+.bg-blue{
+  background: #000324;
+}
+.img-white-logo{
+  object-fit: contain;
+}
+.img-blue-logo{
+  width: 25%;
+}
+.img-people-login{
+  width: 95%; 
+  height: 100%; 
+  object-fit: contain;
+}
+.btn-login{
+  font-family: poppins-regular;
+  color: #ffffff;
+  font-size: 0.8em;
+  width: 35%;
+}
+.text-login{
+  font-family: poppins-regular;
+  color: #ffffff;
+  font-size: 1em;
+}
+.login-form{
+  height: 60%;
+}
+.text-copyright{
+  font-size: 0.8em;
+  color: #ffffff;
+  font-family: poppins-regular;
+}
+.text-improve{
+  font-size: 1em;
+  font-family: poppins-regular;
+}
+.theme--dark.v-label{
+  color: #ffffff;
+  font-family: poppins-regular;
+  font-size: 0.8em;
+}
+#input-6{
+  font-family: poppins-regular;
+}
