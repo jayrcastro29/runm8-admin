@@ -1,0 +1,23 @@
+.text-grey{
+  color: #707070 !important;
+}
+.text-white{
+  color:  #fff;
+}
+
+/* BACKGROUND COLOR */
+.bg-light-grey{
+  background-color: #FAFAFA !important;
+}
+.bg-sky-blue{
+  background-color: #66C9F9 !important;
+}
+.bg-malachite{
+  background-color: #16F367 !important;
+}
+.bg-dark-pink{
+  background-color: #FF3378 !important;
+}
+.bg-green{
+  background-color: #06DC4E !important;
+}

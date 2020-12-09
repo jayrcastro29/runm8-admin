@@ -1,0 +1,30 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap'); */
+
+@import '../../../assets/styles/fonts.css';
+
+.bg-login{
+  background-image: url('../../../assets/images/background/login-bg.png');
+  background-size: cover;
+}
+.bg-violet{
+  background: rgb(0,3,36, 0.87);
+}
+.btn-login{
+  font-family: poppins-regular;
+  color: #ffffff;
+  font-size: 0.8em;
+  width: 35%;
+}
+.text-login{
+  font-family: poppins-bold;
+  color: #ffffff;
+  font-size: 2em;
+}
+.theme--dark.v-label{
+  color: #ffffff;
+  font-family: poppins-regular;
+  font-size: 0.8em;
+}
+#input-6{
+  font-family: poppins-regular;
+}
