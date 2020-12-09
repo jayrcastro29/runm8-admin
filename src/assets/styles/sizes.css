@@ -16,6 +16,9 @@ html{
 .fs-14{
   font-size: 0.875rem !important;
 }
+.fs-15{
+  font-size: 0.9375rem !important;
+}
 .fs-16{
   font-size: 1rem !important;
 }
@@ -24,7 +27,6 @@ html{
 }
 .fs-25{
   font-size: 1.8vw !important;
-  /* font-size: 3.6vw !important; */
 }
 
 

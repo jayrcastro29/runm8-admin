@@ -2,7 +2,7 @@
   color: #707070 !important;
 }
 .text-white{
-  color:  #fff;
+  color:  #fff !important;
 }
 
 /* BACKGROUND COLOR */
@@ -20,4 +20,13 @@
 }
 .bg-green{
   background-color: #06DC4E !important;
+}
+.bg-violet{
+  background-color: #0C0F33 !important;
+}
+.bg-dark-violet{
+  background-color: #000324 !important;
+}
+.bg-orange{
+  background-color: #FF7B07 !important;
 }

@@ -1,0 +1,76 @@
+@import '../../../assets/styles/fonts.css';
+@import '../../../assets/styles/colors.css';
+
+.side-nav .nav-items.theme--light.v-list-item:not(.v-list-item--active):not(.v-list-item--disabled):hover{
+  color: #ffffff !important;
+  background: #00AEEF03 !important;
+}
+.side-nav .v-list-item--active.v-list-item--link.theme--light{
+  background: #00AEEF !important;
+  color: #FFFFFF;
+}
+.side-nav .v-list-item--link{
+  background: #F7F7F7 0% 0% no-repeat padding-box;
+}
+.side-nav .theme--light.v-list-item:not(.v-list-item--active):not(.v-list-item--disabled).v-list-item:not(.v-list-item--active):not(.v-list-item--disabled):hover .theme--light{
+  color: #ffffff !important;
+}
+.side-nav .nav-items.v-list-item:not(.v-list-item--active):not(.v-list-item--disabled).v-list-item--link{
+  color: #CCCCCC !important;
+}
+.side-nav .v-application--is-ltr .v-list-item__action:first-child, .v-application--is-ltr .v-list-item__icon:first-child{
+  margin-right: 20px;
+}
+.side-nav .v-list-item__icon{
+  justify-content: center;
+  align-self: center;
+}
+.side-nav .img-menu-icons{
+  object-fit: contain;
+  height: 100%;
+  width: 100%;
+  align-self: center;
+}
+.side-nav .nav-items.theme--light.v-list-item:not(.v-list-item--active):not(.v-list-item--disabled):hover .img-menu-icons{
+  filter: brightness(0) invert(1);
+}
+.side-nav .v-list-item--active.v-list-item--link.theme--light  .img-menu-icons{
+  filter: brightness(0) invert(1);
+}
+.v-list--nav .v-list-item, .v-list--nav .v-list-item:before{
+  border-radius: 0px !important;
+}
+.side-nav .v-list-item--dense, .v-list--dense .v-list-item{
+  min-height: 50px !important;
+}
+.side-nav .img-p-logo{
+  object-fit: contain;
+  width: 90% !important;
+  height: 90% !important;
+}
+.side-nav .text-name{
+  font-size: 1em !important;
+  color: #00AEEF !important;
+  font-family: 'montserrat-extrabold' !important;
+}
+.side-nav .text-employee-id{
+  font-size: 0.8em !important;
+  font-family: 'montserrat-regular' !important;
+  color: #707070 !important;
+  padding-top: 3px;
+}
+.side-nav.v-navigation-drawer--fixed{
+  position: sticky !important;
+}
+.side-nav .v-list--nav.v-list--dense .v-list-item:not(:last-child):not(:only-child){
+  margin-bottom: 10px;
+}
+.side-nav .v-navigation-drawer{
+  box-shadow: 0px 3px 6px #00000029;
+}
+.app-bar{
+  background-color: #0C0F33 !important;
+}
+.side-nav{
+  z-index: 5;
+}
