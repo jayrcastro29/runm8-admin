@@ -2,7 +2,7 @@
   <v-app id='app'>
     <div class='mx-0 d-flex flex'>
       <router-view name="sidebar"/>
-      <router-view class='bg-dark-violet h-100'/>
+      <router-view class='bg-dark-violet'/>
     </div>
   </v-app>
 </template>

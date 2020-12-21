@@ -24,7 +24,7 @@
             <v-btn text color="white" class="text-capitalize px-0 theme--dark v-label">Forgot Password?</v-btn>
           </div>
           <div class="">
-            <v-btn large rounded color="#00AEEF" href="/home" class="text-capitalize btn-login my-5" dark>Login</v-btn>
+            <v-btn large rounded color="#00AEEF" href="/dashboard" class="text-capitalize btn-login my-5" dark>Login</v-btn>
           </div>
         </v-form>
       </v-flex>
