@@ -33,7 +33,14 @@
       </v-list>
       <template v-slot:append>
         <div class="pa-5">
-         <v-btn block elevation="0" tile large class="bg-orange poppins-regular text-white mt-10 text-capitalize">
+        <v-btn
+          v-on:click="logout"
+          block
+          elevation="0"
+          tile
+          large
+          class="bg-orange poppins-regular text-white mt-10 text-capitalize"
+        >
           Logout
         </v-btn>
         </div>
@@ -44,6 +51,8 @@
 </template>
 
 <script>
+  import { logout } from '../../api/auth'
+
   export default {
    
     data: () => ({
@@ -89,6 +98,11 @@
           this.drawer = true
           this.style = ''
         }
+      },
+      async logout() {
+        const data = await logout()
+        if(data.error) return
+        this.$router.push({ name: 'Login' });
       }
     }
   }
