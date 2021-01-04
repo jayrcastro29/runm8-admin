@@ -1,60 +1,98 @@
 import Vue from 'vue'
 import Router from 'vue-router'
 import SideNavigation from '@/components/SideNavigation/index.vue'
+import Login from '@/views/Login/index.vue'
+import Dashboard from '@/views/SideNavigation/Dashboard/index.vue'
+import Users from '@/views/SideNavigation/Users/index.vue'
+import Events from '@/views/SideNavigation/Events/index.vue'
+import Rewards from '@/views/SideNavigation/Rewards/index.vue'
+import Announcements from '@/views/SideNavigation/Announcements/index.vue'
+import { getProfile } from '../api/auth'
 
 Vue.use(Router)
 
-export default new Router({
-  routes: [
-    {
-      path: '/',
-      redirect: '/login'
+const routes = [
+  {
+    path: '/',
+    redirect: '/login'
+  },
+  {
+    path: '/login',
+    name: 'Login',
+    components: {
+      default: Login
+    }
+  },
+  {
+    path: '/dashboard',
+    name: 'Dashboard',
+    components: {
+      default: Dashboard,
+      sidebar: SideNavigation
     },
-    {
-      path: '/login',
-      name: 'Login',
-      components: { default: () => import('@/views/Login/index.vue') }
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/users',
+    name: 'Users',
+    components: {
+      default: Users,
+      sidebar: SideNavigation
     },
-    {
-      path: '/dashboard',
-      name: 'Dashboard',
-      components: {
-        default: () => import('@/views/SideNavigation/Dashboard/index.vue'),
-        sidebar: SideNavigation
-      }
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/events',
+    name: 'Events',
+    components: {
+      default: Events,
+      sidebar: SideNavigation
     },
-    {
-      path: '/users',
-      name: 'Users',
-      components: {
-        default: () => import('@/views/SideNavigation/Users/index.vue'),
-        sidebar: SideNavigation
-      }
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/rewards',
+    name: 'Rewards',
+    components: {
+      default: Rewards,
+      sidebar: SideNavigation
     },
-    {
-      path: '/events',
-      name: 'Events',
-      components: {
-        default: () => import('../views/SideNavigation/Events/index.vue'), 
-        sidebar: SideNavigation
-      },
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/announcements',
+    name: 'Announcements',
+    components: {
+      default: Announcements,
+      sidebar: SideNavigation
     },
-    {
-      path: '/rewards',
-      name: 'Rewards',
-      components: {
-        default: () => import('@/views/SideNavigation/Rewards/index.vue'),
-        sidebar: SideNavigation
-      }
-    },
-    {
-      path: '/announcements',
-      name: 'Announcements',
-      components: {
-        default: () => import('@/views/SideNavigation/Announcements/index.vue'),
-        sidebar: SideNavigation
-      }
-    },
-  ],
-  mode: 'history'
+    meta: {
+      requiresAuth: true
+    }
+  },
+]
+
+const router = new Router({
+  mode: 'history',
+  routes
 })
+
+router.beforeEach(async (to, from, next) => {
+  const authenticatedUser = await getProfile();
+  const requiresAuth = to.matched.some(record => record.meta.requiresAuth);
+
+  const isLoginPath = to.matched.some(record => record.name === 'Login' )
+  if(authenticatedUser && isLoginPath ) next('dashboard')
+  if (requiresAuth && !authenticatedUser) next('login')
+  else next();
+});
+
+export default router

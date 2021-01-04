@@ -11,3 +11,14 @@ export async function login (params) {
 	}
 	return data
 }
+
+export async function getProfile () {
+	const response = await axios(
+		'/profile/me',
+		'GET'
+	)
+	if(response.error){
+		return null;
+	}
+	return response.data.data
+}
