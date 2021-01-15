@@ -55,6 +55,9 @@
         <template slot="item.created_at" slot-scope="props">
           <td>{{ formatDate(props.item.created_at) }}</td>
         </template>
+        <template slot="item.duration" slot-scope="props">
+          <td>{{ formatDuration(props.item.duration) }}</td>
+        </template>
         <template slot="item.image_url" slot-scope="props">
           <td>
             <v-btn plain v-on:click="viewImage(props.item.image_url)"> 
@@ -137,7 +140,7 @@
 
 <script>
   import { getSubmissions, approveSub, rejectSub } from '../../../api/user_activity'
-  import { DateTime } from "luxon";
+  import { DateTime, Duration } from "luxon";
 
   export default {
     data () {
@@ -265,6 +268,9 @@
             break;
         }
         return statClass;
+      },
+      formatDuration(duration){
+        return Duration.fromObject({seconds: duration }).toFormat('hh:mm:ss')
       }
     },
     async mounted() {
