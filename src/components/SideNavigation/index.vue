@@ -63,6 +63,7 @@
           { title: 'Events', icon: 'calendar.png', path: '/events' },
           { title: 'Rewards', icon: 'my-leaves.png', path: '/rewards' },
           { title: 'Announcements', icon: 'time.png', path: '/announcements' },
+          { title: 'Manual Runs', icon: 'time.png', path: '/manual_runs' },
         ],
         miniVariant: false,
         expandOnHover: false,
