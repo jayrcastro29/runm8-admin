@@ -270,7 +270,7 @@
         return statClass;
       },
       formatDuration(duration){
-        return Duration.fromObject({seconds: duration }).toFormat('hh:mm:ss')
+        return Duration.fromObject({ milliseconds: duration }).toFormat('hh:mm:ss')
       }
     },
     async mounted() {
