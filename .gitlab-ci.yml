@@ -6,7 +6,7 @@ build master:
   image: node:latest
   stage: build
   only:
-    - staging
+    - master
   script:
     - npm cache clean --force
     - npm install
