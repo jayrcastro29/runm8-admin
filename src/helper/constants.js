@@ -1,3 +1,3 @@
 module.exports = {
-  BASE_URL: 'https://api-stg.runm8.com'
+  BASE_URL: 'https://api.runm8.com'
 }
