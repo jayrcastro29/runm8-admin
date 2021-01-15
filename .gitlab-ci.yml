@@ -2,12 +2,13 @@ stages:
   - build
   - deploy
 
-build stage:
+build master:
   image: node:latest
   stage: build
   only:
     - staging
   script:
+    - npm cache clean --force
     - npm install
     - npm run build
   artifacts:
@@ -16,10 +17,10 @@ build stage:
       - dist/**/*
       - dist/**/**
 
-deploy stage:
+deploy master:
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   stage: deploy
   only:
-    - staging
+    - master
   script:
     - aws s3 sync --acl public-read --delete ./dist s3://$S3_BUCKET_NAME
