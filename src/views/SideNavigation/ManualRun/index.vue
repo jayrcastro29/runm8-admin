@@ -1,23 +1,33 @@
 <template>
   <v-main class='px-md-5 px-5 py-md-5 text-white'>
+    <v-card>
     <v-row justify="space-between">
-      <v-col md="4" >
+      <v-col md="4" class="text-center mt-5">
         <p class="py-5 py-md-0 word-wrap">Manual Runs</p>
       </v-col>
       <v-col md="4">
-        <div class="white">
-          <v-select
-            light
-            color='white'
-            class="filter-status-select"
-            :items="filters"
-            label="Filter By Status"
-            v-model="selectedFilter"
-            v-on:input="getSubmissions"
-          ></v-select>
-        </div>
+        <v-text-field
+          v-model="userSearchKey"
+          append-icon="mdi-magnify"
+          v-on:input="getSubmissions"
+          label="Search (Name, Bib Number)"
+          single-line
+          hide-details
+        ></v-text-field>
+      </v-col>
+      <v-col md="4">
+        <v-select
+          light
+          color='white'
+          class="filter-status-select"
+          :items="filters"
+          label="Filter By Status"
+          v-model="selectedFilter"
+          v-on:input="getSubmissions"
+        ></v-select>
       </v-col>
     </v-row>
+    </v-card>
     <v-container fluid>
       <v-data-table
         :items="submissions"
@@ -155,6 +165,11 @@
             width: 150
           },
           {
+            text: 'Bib Number',
+            value: 'bib_number',
+            width: 5
+          },
+          {
             text: 'Distance',
             value: 'distance',
             width: 5
@@ -203,14 +218,15 @@
         openConfirmation: false,
         selectedSubId: null,
         filters: ['All', 'Pending', 'Approved', 'Rejected'],
-        selectedFilter: null
+        selectedFilter: null,
+        userSearchKey: ''
       }
     },
     methods: {
       async getSubmissions(){
-        let { selectedFilter, limit, page } = this;
+        let { selectedFilter, limit, page, userSearchKey } = this;
         let status = selectedFilter ? selectedFilter.toLowerCase() : '';
-        const submissions = await getSubmissions({ limit, page, status })
+        const submissions = await getSubmissions({ limit, page, status, user: userSearchKey })
         if(submissions === null ) return alert('Error getting submissions!')
         this.totalPages = Math.ceil(submissions.total_count / this.limit)
         this.submissions = submissions.data
