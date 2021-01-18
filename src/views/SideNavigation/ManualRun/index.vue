@@ -95,45 +95,45 @@
       </v-data-table>
     </v-container>
     <v-row justify="center">
-    <v-dialog
-      v-model="openImg"
-      max-width="750"
-    >
-      <v-card>
-        <v-img :src="selectedImg" width="750"/>
-      </v-card>
-    </v-dialog>
-    <v-dialog
-      v-model="openConfirmation"
-      max-width="600"
-    >
-      <v-card>
-        <v-card-title class="headline">
-          Are you sure you want to {{ action }} this submission?
-        </v-card-title>
+      <v-dialog
+        v-model="openImg"
+        max-width="750"
+      >
+        <v-card>
+          <v-img :src="selectedImg" width="750"/>
+        </v-card>
+      </v-dialog>
+      <v-dialog
+        v-model="openConfirmation"
+        max-width="600"
+      >
+        <v-card>
+          <v-card-title class="headline">
+            Are you sure you want to {{ action }} this submission?
+          </v-card-title>
 
-        <v-card-actions>
-          <v-spacer></v-spacer>
+          <v-card-actions>
+            <v-spacer></v-spacer>
 
-          <v-btn
-            color="green darken-1"
-            text
-            @click="openConfirmation = false"
-          >
-            Cancel
-          </v-btn>
+            <v-btn
+              color="green darken-1"
+              text
+              @click="openConfirmation = false"
+            >
+              Cancel
+            </v-btn>
 
-          <v-btn
-            color="green darken-1"
-            text
-            @click="onCofirmAction"
-          >
-            Confirm
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
-  </v-row>
+            <v-btn
+              color="green darken-1"
+              text
+              @click="onCofirmAction"
+            >
+              Confirm
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+    </v-row>
   </v-main>
   
 </template>
@@ -211,7 +211,7 @@
         let { selectedFilter, limit, page } = this;
         let status = selectedFilter ? selectedFilter.toLowerCase() : '';
         const submissions = await getSubmissions({ limit, page, status })
-        if(submissions.error) return
+        if(submissions === null ) return alert('Error getting submissions!')
         this.totalPages = Math.ceil(submissions.total_count / this.limit)
         this.submissions = submissions.data
         this.isLoading = false

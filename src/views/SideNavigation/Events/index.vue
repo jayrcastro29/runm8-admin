@@ -98,7 +98,7 @@
       async getEvents(){
         let { limit, page } = this;
         const events = await getEvents({ limit, page })
-        if(events.error) return
+        if(events === null ) return alert('Error getting events!')
         this.totalPages = Math.ceil(events.total_count / limit)
         this.events = events.data
         this.isLoading = false
