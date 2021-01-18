@@ -136,7 +136,7 @@
       async updatePage(page){  
         this.isLoading = true
         this.page = page
-        await this.getSubmissions()
+        await this.getUsers()
       },
       formatDate(date){
         let dt = DateTime.fromISO(date)
