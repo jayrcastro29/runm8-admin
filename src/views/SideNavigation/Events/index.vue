@@ -96,10 +96,10 @@
     },
     methods: {
       async getEvents(){
-        let query = `limit=${this.limit}&page=${this.page}`
-        const events = await getEvents(query)
+        let { limit, page } = this;
+        const events = await getEvents({ limit, page })
         if(events.error) return
-        this.totalPages = Math.floor(events.total_count / this.limit)
+        this.totalPages = Math.ceil(events.total_count / limit)
         this.events = events.data
         this.isLoading = false
       },

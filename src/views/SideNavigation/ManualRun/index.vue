@@ -208,9 +208,9 @@
     },
     methods: {
       async getSubmissions(){
-        let status = this.selectedFilter ? this.selectedFilter.toLowerCase() : '';
-        let query = `limit=${this.limit}&page=${this.page}&status=${status}`
-        const submissions = await getSubmissions(query)
+        let { selectedFilter, limit, page } = this;
+        let status = selectedFilter ? selectedFilter.toLowerCase() : '';
+        const submissions = await getSubmissions({ limit, page, status })
         if(submissions.error) return
         this.totalPages = Math.ceil(submissions.total_count / this.limit)
         this.submissions = submissions.data

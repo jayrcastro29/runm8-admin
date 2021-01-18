@@ -1,8 +1,8 @@
 import axios from './axios'
 
-export async function getSubmissions (query) {
+export async function getSubmissions ({ limit, page, status }) {
 	const response = await axios(
-		`/admin/user_activities/submissions?${query}`,
+		`/admin/user_activities/submissions?limit=${limit}&page=${page}&status=${status}`,
 		'GET'
 	)
 	if(response.error){
