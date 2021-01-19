@@ -8,6 +8,7 @@ import Events from '@/views/SideNavigation/Events/index.vue'
 import Rewards from '@/views/SideNavigation/Rewards/index.vue'
 import Announcements from '@/views/SideNavigation/Announcements/index.vue'
 import ManualRuns from '@/views/SideNavigation/ManualRun/index.vue'
+import Participants from '@/views/SideNavigation/Participants/index.vue'
 import { getProfile } from '../api/auth'
 
 Vue.use(Router)
@@ -84,6 +85,17 @@ const routes = [
     name: 'ManualRuns',
     components: {
       default: ManualRuns,
+      sidebar: SideNavigation
+    },
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/event/:id/participants',
+    name: 'Participants',
+    components: {
+      default: Participants,
       sidebar: SideNavigation
     },
     meta: {

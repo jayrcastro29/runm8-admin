@@ -11,3 +11,15 @@ export async function getEvents ({ limit, page }) {
   
 	return response.data
 }
+
+export async function getEventDetails (id) {
+	const response = await axios(
+		`/event/${id}`,
+		'GET'
+	)
+	if(response.error){
+		return null;
+  }
+  
+	return response.data
+}

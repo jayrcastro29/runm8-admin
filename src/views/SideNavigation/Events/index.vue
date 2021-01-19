@@ -1,6 +1,17 @@
 <template>
 	<v-main class='px-md-5 px-5 py-md-5 text-white'>
-    <p class="py-5 py-md-0">EVENTS</p>
+    <v-row>
+      <v-col>
+      <v-card>
+        <v-breadcrumbs :items="items">
+          <template v-slot:divider>
+            <v-icon>mdi-chevron-right</v-icon>
+          </template>
+        </v-breadcrumbs>
+      </v-card>
+      </v-col>
+    </v-row>
+
     <v-data-table
       :items="events"
       :custom-filter="filter"
@@ -13,11 +24,6 @@
       disable-sort
       class="elevation-1"
     >
-      <template slot="item.actions" slot-scope="props">
-        <td>
-          <v-btn v-on:click="viewEvent(props.item.id)">View</v-btn>
-        </td>
-      </template>
       <template slot="item.active" slot-scope="props">
         <td>{{ props.item.active ? 'Active' : 'Inactive' }}</td>
       </template>
@@ -32,6 +38,15 @@
       </template>
       <template slot="item.reg_end_date" slot-scope="props">
         <td>{{ formatDate(props.item.reg_end_date) }}</td>
+      </template>
+      <template slot="item.actions" slot-scope="props">
+        <v-icon
+          small
+          class="mr-2"
+          @click="vieEventParticipant(props.item.id)"
+        >
+          mdi-account-group
+        </v-icon>
       </template>
       <template slot="footer">
         <div class="text-center">
@@ -66,6 +81,11 @@
             width: 200
           },
           {
+            text: 'Participants',
+            value: 'participants',
+            width: 10
+          },
+          {
             text: 'Start Date',
             value: 'start_date',
           },
@@ -91,7 +111,14 @@
           },
         ],
         isLoading: true,
-        totalPages: 0
+        totalPages: 0,
+        items: [
+          {
+            text: 'Events',
+            disabled: false,
+            href: 'events',
+          }
+        ],
       }
     },
     methods: {
@@ -116,8 +143,8 @@
         search = search.toString().toLowerCase()
         return items.filter(row => filter(row["type"], search));
       },
-      viewEvent(id){
-        alert(`VIEW EVENT with ID: ${id}`)
+      vieEventParticipant(id){
+        this.$router.push({ name:'Participants', params:{ id }});
       }
     },
     async mounted() {
