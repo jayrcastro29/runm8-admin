@@ -54,8 +54,8 @@
         </template>
         <template slot="item.image_url" slot-scope="props">
         <td>
-          <v-btn plain v-on:click="viewImage(props.item.image_url)"> 
-            <v-img :src="props.item.image_url" width="50"/>
+          <v-btn v-if="props.item.image_url" plain v-on:click="viewImage(props.item.image_url)"> 
+            <v-img v-if="props.item.image_url" :src="props.item.image_url" width="50"/>
           </v-btn>
         </td>
       </template>
