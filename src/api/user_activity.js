@@ -36,3 +36,15 @@ export async function rejectSub (id) {
 
 	return response.data
 }
+
+export async function getAllRuns ({ id, limit, page }) {
+	const response = await axios(
+		`/admin/users/${id}/sprints?limit=${limit}&page=${page}`,
+		'GET'
+	)
+	if(response.error){
+		return null;
+  }
+
+	return response.data
+}

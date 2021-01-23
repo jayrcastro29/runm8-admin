@@ -9,6 +9,7 @@ import Rewards from '@/views/SideNavigation/Rewards/index.vue'
 import Announcements from '@/views/SideNavigation/Announcements/index.vue'
 import ManualRuns from '@/views/SideNavigation/ManualRun/index.vue'
 import Participants from '@/views/SideNavigation/Participants/index.vue'
+import RunHistory from '@/views/SideNavigation/RunHistory/index.vue'
 import { getProfile } from '../api/auth'
 
 Vue.use(Router)
@@ -96,6 +97,17 @@ const routes = [
     name: 'Participants',
     components: {
       default: Participants,
+      sidebar: SideNavigation
+    },
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/users/:id/sprints',
+    name: 'RunHistory',
+    components: {
+      default: RunHistory,
       sidebar: SideNavigation
     },
     meta: {

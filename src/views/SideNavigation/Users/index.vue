@@ -1,6 +1,38 @@
 <template>
   <v-main class='px-md-5 px-5 py-md-5 text-white'>
-    <p class="py-5 py-md-0">USERS</p>
+    <v-card>
+      <v-row>
+        <v-col>
+          <v-breadcrumbs :items="items">
+            <template v-slot:divider>
+              <v-icon>mdi-chevron-right</v-icon>
+            </template>
+          </v-breadcrumbs>
+        </v-col>
+        <v-col md="4">
+          <v-text-field
+            v-model="userSearchKey"
+            append-icon="mdi-magnify"
+            v-on:input="getUsers"
+            label="Search (Name, Bib Number)"
+            single-line
+            hide-details
+          ></v-text-field>
+        </v-col>
+        <v-col md="4" lg="4">
+          <v-select
+            light
+            color='white'
+            class="filter-status-select"
+            :items="filterByStatus"
+            label="Filter By Active"
+            v-model="selectedStatus"
+            v-on:input="getUsers"
+          ></v-select>
+        </v-col>
+      </v-row>
+    </v-card>
+
      <v-container fluid>
       <v-data-table
         :items="users"
@@ -34,21 +66,15 @@
         <template slot="item.created_at" slot-scope="props">
           <td>{{ formatDate(props.item.created_at) }}</td>
         </template>
-        <!-- <template v-if="!['approved', 'rejected'].includes(props.item.status)" slot="item.actions" slot-scope="props">
+        <template slot="item.actions" slot-scope="props">
           <v-icon
             small
             class="mr-2"
-            @click="onAction('approve', props.item.id)"
+            @click="viewRunHistory(props.item.id)"
           >
-            mdi-check
+            mdi-shoe-sneaker
           </v-icon>
-          <v-icon
-            small
-            @click="onAction('reject', props.item.id)"
-          >
-            mdi-delete
-          </v-icon>
-        </template> -->
+        </template>
         <template slot="footer">
           <div class="text-center">
             <v-pagination
@@ -121,13 +147,24 @@
         isLoading: true,
         totalPages: 0,
         openImg: false,
-        selectedImg: null
+        selectedImg: null,
+        items: [
+          {
+            text: 'Users',
+            disabled: false,
+            href: 'users',
+          }
+        ],
+        filterByStatus: ['All', 'Active', 'Inactive'],
+        selectedStatus: null,
+        userSearchKey: ''
       }
     },
     methods: {
       async getUsers(){
-        let { limit, page } = this;
-        const users = await getUsers({ limit, page })
+        let { limit, page, selectedStatus, userSearchKey } = this;
+        let active =  selectedStatus === null || selectedStatus === 'All' ? null : (selectedStatus === 'Active' ? 1 : 0 )
+        const users = await getUsers({ limit, page, active, user: userSearchKey })
         if(users == null) return alert('Error getting users!')
         this.users = users.data
         this.totalPages = Math.ceil(users.user_total / limit)
@@ -146,6 +183,9 @@
         this.openImg = true
         this.selectedImg = src
       },
+      viewRunHistory(id){
+        this.$router.push({ name: 'RunHistory', params:{ id }});
+      }
     },
     async mounted(){
       await this.getUsers()
