@@ -39,6 +39,9 @@
           <template slot="item.created_at" slot-scope="props">
             <td>{{ formatDate(props.item.created_at) }}</td>
           </template>
+          <template slot="item.duration" slot-scope="props">
+            <td>{{ formatDuration(props.item.duration) }}</td>
+        </template>
           <template slot="footer">
             <div class="text-center">
               <v-pagination
@@ -58,7 +61,7 @@
 </template>
 
 <script>
-  import { DateTime } from "luxon";
+  import { DateTime, Duration } from "luxon";
   import { getUserDetails } from '../../../api/user'
   import { getAllRuns } from '../../../api/user_activity'
 
@@ -150,6 +153,9 @@
         this.openImg = true
         this.selectedImg = src
       },
+      formatDuration(duration){
+        return Duration.fromObject({ milliseconds: duration }).toFormat('hh:mm:ss')
+      }
     },
     async mounted(){
       let { id } = this.$route.params

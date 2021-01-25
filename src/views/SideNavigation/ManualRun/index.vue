@@ -121,25 +121,39 @@
           <v-card-title class="headline">
             Are you sure you want to {{ action }} this submission?
           </v-card-title>
-
+          
           <v-card-actions>
-            <v-spacer></v-spacer>
+            <v-row>
+              <v-col v-if="action === 'reject'" lg="12" md="12" class="px-12">
+                <p class="red--text" v-if="actionErr != ''">
+                  {{ actionErr }}
+                </p>
+                <v-select
+                  light
+                  color='white'
+                  :items="remarks"
+                  label="Remark"
+                  v-model="rejectRemark"
+                ></v-select>
+              </v-col>
+              <v-col class="px-5">
+                <v-btn
+                  color="green darken-1"
+                  text
+                  @click="openConfirmation = false"
+                >
+                  Cancel
+                </v-btn>
 
-            <v-btn
-              color="green darken-1"
-              text
-              @click="openConfirmation = false"
-            >
-              Cancel
-            </v-btn>
-
-            <v-btn
-              color="green darken-1"
-              text
-              @click="onCofirmAction"
-            >
-              Confirm
-            </v-btn>
+                <v-btn
+                  color="green darken-1"
+                  text
+                  @click="onCofirmAction"
+                >
+                  Confirm
+                </v-btn>
+              </v-col>
+            </v-row>
           </v-card-actions>
         </v-card>
       </v-dialog>
@@ -200,6 +214,11 @@
             width: 40
           },
           {
+            text: 'Remark',
+            value: 'remark',
+            width: 40
+          },
+          {
             text: 'Date Submitted',
             value: 'created_at',
             width: 100
@@ -219,7 +238,10 @@
         selectedSubId: null,
         filters: ['All', 'Pending', 'Approved', 'Rejected'],
         selectedFilter: null,
-        userSearchKey: ''
+        userSearchKey: '',
+        rejectRemark: '',
+        remarks: ['Invalid Image', 'Unmatched Details'],
+        actionErr: ''
       }
     },
     methods: {
@@ -263,7 +285,12 @@
           this.openConfirmation = false
           return alert(res.message)
         }
-        const res = await rejectSub(id)
+        if(this.rejectRemark === ''){
+          this.actionErr = 'Remark is required.'
+          return
+        }
+        let param = { remark: this.rejectRemark }
+        const res = await rejectSub({ id, param })
         await this.getSubmissions()
         this.openConfirmation = false
         return alert(res.message)

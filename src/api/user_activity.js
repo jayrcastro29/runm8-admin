@@ -25,10 +25,11 @@ export async function approveSub (id) {
 	return response.data
 }
 
-export async function rejectSub (id) {
+export async function rejectSub ({ id, param }) {
 	const response = await axios(
 		`/admin/user_activities/submissions/${id}`,
-		'PUT'
+		'PUT',
+		param
 	)
 	if(response.error){
 		return null;
