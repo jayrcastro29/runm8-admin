@@ -63,8 +63,14 @@
             {{ props.item.active ? 'Active' : 'Inactive' }}
           </td>
         </template>
+        <template slot="item.login" slot-scope="props">
+          <td>{{ props.item.is_fb_login ? 'Facebook' : 'Runm8' }}</td>
+        </template>
         <template slot="item.created_at" slot-scope="props">
           <td>{{ formatDate(props.item.created_at) }}</td>
+        </template>
+        <template slot="item.address" slot-scope="props">
+          <td>{{ `${props.item.address_line}, ${props.item.city}, ${props.item.province}` }}</td>
         </template>
         <template slot="item.actions" slot-scope="props">
           <v-icon
@@ -131,6 +137,21 @@
           {
             text: 'Status',
             value: 'status',
+            width: 5
+          },
+          {
+            text: 'Login Type',
+            value: 'login',
+            width: 5
+          },
+          {
+            text: 'Address',
+            value: 'address',
+            width: 5
+          },
+          {
+            text: 'Contact No.',
+            value: 'mobile_number',
             width: 5
           },
           {
