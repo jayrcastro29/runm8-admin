@@ -23,3 +23,12 @@ export async function getEventDetails (id) {
   
 	return response.data
 }
+
+export async function createEvent(params){
+	const response = await axios(`/admin/events`, 'POST', params)
+	if(response.error){
+		return { error: response.error }
+  }
+
+	return response.data
+}

@@ -1,66 +1,79 @@
 <template>
 	<v-main class='px-md-5 px-5 py-md-5 text-white'>
-    <v-row>
-      <v-col>
-      <v-card>
-        <v-breadcrumbs :items="items">
-          <template v-slot:divider>
-            <v-icon>mdi-chevron-right</v-icon>
-          </template>
-        </v-breadcrumbs>
-      </v-card>
-      </v-col>
-    </v-row>
+    <v-card>
+      <v-row align="center" justify="space-between">
+        <v-col lg="10" md="10">
+          <v-breadcrumbs :items="items">
+            <template v-slot:divider>
+              <v-icon>mdi-chevron-right</v-icon>
+            </template>
+          </v-breadcrumbs>
+        </v-col>
+        <v-col lg="1" md="1">
+          <v-icon
+            x-large
+            @click="createEvent()"
+          >
+            mdi-shape-rectangle-plus
+          </v-icon>
+        </v-col>
+      </v-row>
+    </v-card>
 
-    <v-data-table
-      :items="events"
-      :custom-filter="filter"
-      :headers="headers"
-      :items-per-page="limit"
-      item-key="id"
-      :loading="isLoading"
-      :page="page"
-      hide-default-footer
-      disable-sort
-      class="elevation-1"
-    >
-      <template slot="item.active" slot-scope="props">
-        <td>{{ props.item.active ? 'Active' : 'Inactive' }}</td>
-      </template>
-      <template slot="item.start_date" slot-scope="props">
-        <td>{{ formatDate(props.item.start_date) }}</td>
-      </template>
-      <template slot="item.end_date" slot-scope="props">
-        <td>{{ formatDate(props.item.end_date) }}</td>
-      </template>
-      <template slot="item.reg_start_date" slot-scope="props">
-        <td>{{ formatDate(props.item.reg_start_date) }}</td>
-      </template>
-      <template slot="item.reg_end_date" slot-scope="props">
-        <td>{{ formatDate(props.item.reg_end_date) }}</td>
-      </template>
-      <template slot="item.actions" slot-scope="props">
-        <v-icon
-          small
-          class="mr-2"
-          @click="vieEventParticipant(props.item.id)"
-        >
-          mdi-account-group
-        </v-icon>
-      </template>
-      <template slot="footer">
-        <div class="text-center">
-          <v-pagination
-            circle
-            v-model="page"
-            :length="totalPages"
-            prev-icon="mdi-menu-left"
-            next-icon="mdi-menu-right"
-            @input="updatePage"
-          ></v-pagination>
-        </div>
-      </template>
-    </v-data-table>
+    <v-container fluid>
+      <v-data-table
+        :items="events"
+        :custom-filter="filter"
+        :headers="headers"
+        :items-per-page="limit"
+        item-key="id"
+        :loading="isLoading"
+        :page="page"
+        hide-default-footer
+        disable-sort
+        class="elevation-1"
+      >
+        <template slot="item.active" slot-scope="props">
+          <td>{{ props.item.active ? 'Active' : 'Inactive' }}</td>
+        </template>
+        <template slot="item.start_date" slot-scope="props">
+          <td>{{ formatDate(props.item.start_date) }}</td>
+        </template>
+        <template slot="item.end_date" slot-scope="props">
+          <td>{{ formatDate(props.item.end_date) }}</td>
+        </template>
+        <template slot="item.reg_start_date" slot-scope="props">
+          <td>{{ formatDate(props.item.reg_start_date) }}</td>
+        </template>
+        <template slot="item.reg_end_date" slot-scope="props">
+          <td>{{ formatDate(props.item.reg_end_date) }}</td>
+        </template>
+        <template slot="item.sub_end_date" slot-scope="props">
+          <td>{{ formatDate(props.item.sub_end_date) }}</td>
+        </template>
+        <template slot="item.actions" slot-scope="props">
+          <v-icon
+            small
+            class="mr-2"
+            @click="vieEventParticipant(props.item.id)"
+          >
+            mdi-account-group
+          </v-icon>
+        </template>
+        <template slot="footer">
+          <div class="text-center">
+            <v-pagination
+              circle
+              v-model="page"
+              :length="totalPages"
+              prev-icon="mdi-menu-left"
+              next-icon="mdi-menu-right"
+              @input="updatePage"
+            ></v-pagination>
+          </div>
+        </template>
+      </v-data-table>
+    </v-container>
   </v-main>
 </template>
 
@@ -81,9 +94,12 @@
             width: 200
           },
           {
-            text: 'Participants',
-            value: 'participants',
-            width: 10
+            text: 'Reg. Start Date',
+            value: 'reg_start_date',
+          },
+          {
+            text: 'Reg. End Date',
+            value: 'reg_end_date',
           },
           {
             text: 'Start Date',
@@ -94,12 +110,8 @@
             value: 'end_date',
           },
           {
-            text: 'Reg. Start Date',
-            value: 'reg_start_date',
-          },
-          {
-            text: 'Reg. End Date',
-            value: 'reg_end_date',
+            text: 'Submission End Date',
+            value: 'sub_end_date',
           },
           {
             text: 'Status',
@@ -144,7 +156,10 @@
         return items.filter(row => filter(row["type"], search));
       },
       vieEventParticipant(id){
-        this.$router.push({ name:'Participants', params:{ id }});
+        this.$router.push({ name: 'Participants', params:{ id }});
+      },
+      createEvent(){
+        this.$router.push({ name: 'CreateEvent' });
       }
     },
     async mounted() {
