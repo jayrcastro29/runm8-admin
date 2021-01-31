@@ -240,7 +240,7 @@
         selectedFilter: null,
         userSearchKey: '',
         rejectRemark: '',
-        remarks: ['Invalid Image', 'Unmatched Details'],
+        remarks: ['Invalid Image', 'Unmatched Details', 'Duplicate Submission'],
         actionErr: ''
       }
     },
