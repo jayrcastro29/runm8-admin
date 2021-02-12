@@ -64,7 +64,7 @@
           </td>
         </template>
         <template slot="item.login" slot-scope="props">
-          <td>{{ props.item.is_fb_login ? 'Facebook' : 'Runm8' }}</td>
+          <td>{{ loginMethod(props.item) }}</td>
         </template>
         <template slot="item.created_at" slot-scope="props">
           <td>{{ formatDate(props.item.created_at) }}</td>
@@ -206,6 +206,11 @@
       },
       viewRunHistory(id){
         this.$router.push({ name: 'RunHistory', params:{ id }});
+      },
+      loginMethod(user){
+        if(user.is_fb_login) return 'Facebook'
+        if(user.is_apple_id_login) return 'Apple'
+        return 'Runm8'
       }
     },
     async mounted(){
