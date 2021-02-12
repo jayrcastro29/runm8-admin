@@ -59,6 +59,12 @@
           >
             mdi-account-group
           </v-icon>
+          <v-icon
+            small
+            @click="editEvent(props.item)"
+          >
+            mdi-pencil-outline
+          </v-icon>
         </template>
         <template slot="footer">
           <div class="text-center">
@@ -160,6 +166,10 @@
       },
       createEvent(){
         this.$router.push({ name: 'CreateEvent' });
+      },
+      editEvent(event){
+        console.log(event)
+        this.$router.push({ name: 'EditEvent', params: { event }});
       }
     },
     async mounted() {
