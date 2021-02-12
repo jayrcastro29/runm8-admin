@@ -31,3 +31,15 @@ export async function uploadImages ({ type, files }, iterator = 0, images = []) 
   iterator++;
   return await uploadImages({ type, files }, iterator, images);
 }
+
+export async function deleteImage (id) {
+	const response = await axios(
+		`/contents/image/${id}`,
+    'DELETE'
+	)
+	if(response.error){
+		return { error: response.error.message, status: response.error.status }
+  }
+  
+	return response.data
+}

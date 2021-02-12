@@ -11,6 +11,7 @@ import ManualRuns from '@/views/SideNavigation/ManualRun/index.vue'
 import Participants from '@/views/SideNavigation/Participants/index.vue'
 import RunHistory from '@/views/SideNavigation/RunHistory/index.vue'
 import CreateEvent from '@/views/SideNavigation/Events/create.vue'
+import EditEvent from '@/views/SideNavigation/Events/edit.vue'
 import { getProfile } from '../api/auth'
 
 Vue.use(Router)
@@ -120,6 +121,17 @@ const routes = [
     name: 'CreateEvent',
     components: {
       default: CreateEvent,
+      sidebar: SideNavigation
+    },
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/event/edit',
+    name: 'EditEvent',
+    components: {
+      default: EditEvent,
       sidebar: SideNavigation
     },
     meta: {
