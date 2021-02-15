@@ -180,7 +180,7 @@
       },
       async updatePage(page){
         this.page = page
-        await this.getUsers()
+        await this.getUserRankings()
       },
       viewImage(src){
         this.openImg = true
