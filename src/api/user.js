@@ -35,3 +35,15 @@ export async function getUserDetails (id) {
 
 	return response.data
 }
+
+export async function getUserRankings ({ limit, page, category, gender }) {
+	const response = await axios(
+		`/admin/users/leaderboards?limit=${limit}&page=${page}&category=${category}&gender=${gender}`,
+		'GET'
+	)
+	if(response.error){
+		return null;
+  }
+
+	return response.data
+}

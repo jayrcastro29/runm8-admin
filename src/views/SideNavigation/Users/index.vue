@@ -33,7 +33,7 @@
       </v-row>
     </v-card>
 
-     <v-container fluid>
+    <v-container fluid>
       <v-data-table
         :items="users"
         :headers="headers"
