@@ -49,3 +49,16 @@ export async function getAllRuns ({ id, limit, page }) {
 
 	return response.data
 }
+
+export async function deleteSprint (sprintId) {
+	const response = await axios(
+		`/admin/user_activities/sprints/${sprintId}`,
+		'DELETE'
+	)
+	console.log(response)
+	if(response.error){
+		return null;
+  }
+
+	return response
+}

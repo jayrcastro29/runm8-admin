@@ -41,7 +41,16 @@
           </template>
           <template slot="item.duration" slot-scope="props">
             <td>{{ formatDuration(props.item.duration) }}</td>
-        </template>
+          </template>
+          <template slot="item.actions" slot-scope="props">
+            <v-icon
+              small
+              class="mr-2"
+              @click="onDeleteRun(props.item.id)"
+            >
+              mdi-trash-can-outline
+            </v-icon>
+          </template>
           <template slot="footer">
             <div class="text-center">
               <v-pagination
@@ -57,13 +66,47 @@
         </v-data-table>
       </v-card>
     </v-container>
+    <v-row justify="center">
+      <v-dialog
+        v-model="openDelCon"
+        max-width="600"
+      >
+        <v-card>
+          <v-card-title class="headline">
+            Are you sure you want to delete this record?
+          </v-card-title>
+          
+          <v-card-actions>
+            <v-row>
+              <v-col class="px-5">
+                <v-btn
+                  color="green darken-1"
+                  text
+                  @click="openDelCon = false"
+                >
+                  Cancel
+                </v-btn>
+
+                <v-btn
+                  color="green darken-1"
+                  text
+                  @click="deleteSprint"
+                >
+                  Confirm
+                </v-btn>
+              </v-col>
+            </v-row>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+    </v-row>
   </v-main>
 </template>
 
 <script>
   import { DateTime, Duration } from "luxon";
   import { getUserDetails } from '../../../api/user'
-  import { getAllRuns } from '../../../api/user_activity'
+  import { getAllRuns, deleteSprint } from '../../../api/user_activity'
 
   export default {
     data () {
@@ -102,6 +145,11 @@
             text: 'Date Created',
             value: 'created_at',
             width: 5
+          },
+          {
+            text: 'Actions',
+            value: 'actions',
+            width: 40
           }
         ],
         isLoading: true,
@@ -121,9 +169,12 @@
             href: 'sprints'
           }
         ],
-        openConfirmation: false,
         action: null,
-        userDetails: null
+        userDetails: {
+          avatar_url: 'https://picsum.photos/id/11/10/6'
+        },
+        openDelCon: false,
+        selectedSprintId: null
       }
     },
     methods: {
@@ -131,6 +182,7 @@
         const event = await getUserDetails(this.userId);
         if(event == null) return alert('Error getting user details!')
         this.userDetails = event.data
+        console.log(this.userDetails.avatar_url)
       },
       async getAllRuns(){
         let { limit, page, userId } = this;
@@ -155,13 +207,27 @@
       },
       formatDuration(duration){
         return Duration.fromObject({ milliseconds: duration }).toFormat('hh:mm:ss')
+      },
+      async deleteSprint(){
+        let { selectedSprintId } = this;
+        if(selectedSprintId === null) return alert(`Sprint id is null!`)
+
+        const delRes = await deleteSprint(selectedSprintId);
+        if(delRes === null) return alert(`There's a problem deleting this run record.`);
+        this.openDelCon = false
+        await this.getAllRuns()
+        await this.getUserDetails()
+      },
+      onDeleteRun(id){
+        this.selectedSprintId = id
+        this.openDelCon = true
       }
     },
-    async mounted(){
+    async beforeMount(){
       let { id } = this.$route.params
       this.userId = id;
-      await this.getAllRuns()
       await this.getUserDetails()
+      await this.getAllRuns()
     }
   }
 </script>
