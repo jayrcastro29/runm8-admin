@@ -165,6 +165,16 @@
             width: 5
           },
           {
+            text: 'Package',
+            value: 'package_name',
+            width: 5
+          },
+          {
+            text: 'Package Fee',
+            value: 'package_fee',
+            width: 5
+          },
+          {
             text: 'Status',
             value: 'status',
             width: 5
