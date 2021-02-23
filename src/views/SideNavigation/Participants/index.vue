@@ -62,19 +62,28 @@
         <template slot="item.created_at" slot-scope="props">
           <td>{{ formatDate(props.item.created_at) }}</td>
         </template>
-        <template v-if="!props.item.is_registered && !props.item.is_rejected" slot="item.actions" slot-scope="props">
+        <template slot="item.actions" slot-scope="props">
+          <div v-if="!props.item.is_registered && !props.item.is_rejected">
+            <v-icon
+              small
+              class="mr-2"
+              v-if="props.item.image_url"
+              @click="onAction('approve', props.item.registration_number)"
+            >
+              mdi-check
+            </v-icon>
+            <v-icon
+              small
+              @click="onAction('reject', props.item.registration_number)"
+            >
+              mdi-delete
+            </v-icon>
+          </div>
           <v-icon
             small
-            class="mr-2"
-            @click="onAction('approve', props.item.registration_number)"
+            @click="viewRewards(props.item)"
           >
-            mdi-check
-          </v-icon>
-          <v-icon
-            small
-            @click="onAction('reject', props.item.registration_number)"
-          >
-            mdi-delete
+            mdi-medal
           </v-icon>
         </template>
         <template slot="footer">
@@ -136,7 +145,8 @@
 </template>
 
 <script>
-  import { getEventParticipants, activeRegistration, rejectPayment } from '../../../api/participant'
+  import { getEventParticipants, activeRegistration,
+    rejectPayment } from '../../../api/participant'
   import { getEventDetails } from '../../../api/event'
   import { DateTime } from "luxon";
 
@@ -252,6 +262,9 @@
         this.action = action
         this.selectedCode = code
         this.openConfirmation = true
+      },
+      viewRewards(participant){
+        this.$router.push({ name: 'ParticipantRewards', params: { participant } });
       },
       async onCofirmAction(){
         let regCode = this.selectedCode

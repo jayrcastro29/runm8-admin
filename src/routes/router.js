@@ -9,6 +9,7 @@ import Rewards from '@/views/SideNavigation/Rewards/index.vue'
 import Announcements from '@/views/SideNavigation/Announcements/index.vue'
 import ManualRuns from '@/views/SideNavigation/ManualRun/index.vue'
 import Participants from '@/views/SideNavigation/Participants/index.vue'
+import ParticipantRewards from '@/views/SideNavigation/Participants/participant_rewards.vue'
 import RunHistory from '@/views/SideNavigation/RunHistory/index.vue'
 import CreateEvent from '@/views/SideNavigation/Events/create.vue'
 import EditEvent from '@/views/SideNavigation/Events/edit.vue'
@@ -99,6 +100,17 @@ const routes = [
     name: 'Participants',
     components: {
       default: Participants,
+      sidebar: SideNavigation
+    },
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/event/:id/participants/rewards',
+    name: 'ParticipantRewards',
+    components: {
+      default: ParticipantRewards,
       sidebar: SideNavigation
     },
     meta: {

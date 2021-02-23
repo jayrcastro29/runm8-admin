@@ -35,3 +35,15 @@ export async function activeRegistration (regCode) {
   
 	return response.data
 }
+
+export async function getParticipantRewards (participantId) {
+	const response = await axios(
+		`/admin/participants/${participantId}`,
+		'GET'
+	)
+	if(response.error){
+		return null;
+  }
+  
+	return response.data
+}
