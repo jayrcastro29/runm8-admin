@@ -47,3 +47,16 @@ export async function getUserRankings ({ limit, page, category, gender }) {
 
 	return response.data
 }
+
+export async function extractUserEmails () {
+	const response = await axios(
+		`/admin/users/emails`,
+		'GET'
+	)
+	if(response.error){
+		return null;
+  }
+
+	return response
+}
+

@@ -19,6 +19,15 @@
           </v-row>
         </v-card>
       </v-col>
+      <v-col cols='5'>
+      </v-col>
+      <v-col cols='2'>
+        <v-btn
+          v-on:click="extractUserEmails()"
+        >
+          Extract Emails
+        </v-btn>
+      </v-col>
     </v-row>
     <v-card>
       <v-row justify="space-around">
@@ -108,7 +117,7 @@
 </template>
 
 <script>
-  import { getTotalUser, getUserRankings } from '../../../api/user'
+  import { getTotalUser, getUserRankings, extractUserEmails } from '../../../api/user'
   import runIcon from '../../../assets/images/run-active.png'
 
   export default {
@@ -158,7 +167,8 @@
         genderFilters: ['All', 'Male', 'Female'],
         categoryFilters: ['All', 'Distance', 'Pacing'],
         gender: null,
-        category: null
+        category: null,
+        downloadEmails: ''
       }
     },
     methods: {
@@ -189,6 +199,11 @@
       viewRunHistory(id){
         this.$router.push({ name: 'RunHistory', params:{ id }});
       },
+      async extractUserEmails(){
+        const excel = await extractUserEmails();
+        if(excel === null) return alert('Error getting excel of user emails!')
+        window.open(excel.data.url)
+      }
     },
     async beforeMount(){
       await this.getTotalUser()
