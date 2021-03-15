@@ -63,22 +63,20 @@
           <td>{{ formatDate(props.item.created_at) }}</td>
         </template>
         <template slot="item.actions" slot-scope="props">
-          <div v-if="!props.item.is_registered && !props.item.is_rejected">
             <v-icon
               small
-              class="mr-2"
-              v-if="props.item.image_url"
+              v-if="!props.item.is_registered && !props.item.is_rejected && props.item.image_url "
               @click="onAction('approve', props.item.registration_number)"
             >
               mdi-check
             </v-icon>
             <v-icon
               small
+              v-if="!props.item.is_registered && !props.item.is_rejected && props.item.image_url "
               @click="onAction('reject', props.item.registration_number)"
             >
               mdi-delete
             </v-icon>
-          </div>
           <v-icon
             small
             @click="viewRewards(props.item)"
