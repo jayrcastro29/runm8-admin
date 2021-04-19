@@ -73,6 +73,12 @@
             {{ props.item.is_rejected ? 'Rejected' : props.item.is_registered ? 'Registered' : 'Pending' }}
           </td>
         </template>
+        <template slot="item.is_completed" slot-scope="props">
+          <td>
+            {{ props.item.is_completed ? 'Yes' : 'No' }}
+          </td>
+        </template>
+
         <template slot="item.image_url" slot-scope="props">
         <td>
           <v-btn v-if="props.item.image_url" plain v-on:click="viewImage(props.item.image_url)"> 
