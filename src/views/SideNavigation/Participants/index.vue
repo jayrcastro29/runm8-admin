@@ -9,7 +9,27 @@
             </template>
           </v-breadcrumbs>
         </v-col>
-        <v-col md="4" lg="4">
+      </v-row>
+    </v-card>
+
+    <v-card class="my-3">
+      <v-row class="mx-2">
+        <v-col lg="8" md="8">
+          <v-radio-group
+            v-model="view"
+            row
+            v-on:change="onViewChange"
+          >
+            <v-radio
+              v-for="n in viewGroup"
+              :key="n"
+              :label="n"
+              :value="n"
+              mandatory
+            ></v-radio>
+          </v-radio-group>
+        </v-col>
+        <v-col lg="4" md="4">
           <v-select
             light
             color='white'
@@ -43,6 +63,7 @@
               </v-col>
               <v-col cols="8" sm="7" md="8" class="pl-6">
                 <span>{{ props.item.first_name + ' ' + props.item.last_name }}</span>
+                <p class="caption">{{ props.item.bib_number }}</p>
               </v-col>
             </v-row>
           </td>
@@ -147,6 +168,7 @@
     rejectPayment } from '../../../api/participant'
   import { getEventDetails } from '../../../api/event'
   import { DateTime } from "luxon";
+  import { defaultHeaders, raceInfoHeader, defaultFilters, raceInfoFilter } from './constants'
 
   export default {
     data () {
@@ -156,53 +178,7 @@
         participants: [],
         eventId: '',
         eventTitle: '',
-        headers: [
-          {
-            text: 'Name',
-            value: 'user',
-            width: 150
-          },
-          {
-            text: 'Bib Number',
-            value: 'bib_number',
-            width: 5
-          },
-          {
-            text: 'Registration Code',
-            value: 'registration_number',
-            width: 5
-          },
-          {
-            text: 'Package',
-            value: 'package_name',
-            width: 5
-          },
-          {
-            text: 'Package Fee',
-            value: 'package_fee',
-            width: 5
-          },
-          {
-            text: 'Status',
-            value: 'status',
-            width: 5
-          },
-          {
-            text: 'Proof',
-            value: 'image_url',
-            width: 5
-          },
-          {
-            text: 'Date Registered',
-            value: 'created_at',
-            width: 100
-          },
-          {
-            text: 'Actions',
-            value: 'actions',
-            width: 40
-          }
-        ],
+        headers: defaultHeaders,
         isLoading: true,
         totalPages: 0,
         openImg: false,
@@ -223,8 +199,10 @@
         openConfirmation: false,
         action: null,
         selectedCode: '',
-        filters: ['All', 'Pending', 'Registered', 'Rejected'],
-        selectedFilter: ''
+        filters: defaultFilters,
+        selectedFilter: '',
+        view: 'Registration Info',
+        viewGroup: ['Registration Info', 'Race Info']
       }
     },
     methods: {
@@ -237,7 +215,11 @@
       async getEventParticipants(){
         let { limit, page, eventId, selectedFilter } = this;
         let status = selectedFilter ? selectedFilter.toLowerCase() : '';
-        const participants = await getEventParticipants({ id: eventId, limit, page, status })
+        let view;
+        view = this.view === 'Race Info' ? 'race' : ''
+        this.headers = this.view === 'Race Info' ? raceInfoHeader : defaultHeaders
+        this.filters = this.view === 'Race Info' ? raceInfoFilter : defaultFilters
+        const participants = await getEventParticipants({ id: eventId, limit, page, status, view })
         if(participants == null) return alert('Error getting participants!')
         this.participants = participants.data
         this.totalPages = Math.ceil(participants.total_count / limit)
@@ -279,6 +261,9 @@
         if(res === null) alert(`A problem occured while invalidating participant's payment proof.`)
         this.openConfirmation = false
         return alert(res.message)
+      },
+      async onViewChange(){
+        await this.getEventParticipants()
       }
     },
     async mounted(){
