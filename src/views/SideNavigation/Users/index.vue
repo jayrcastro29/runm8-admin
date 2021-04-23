@@ -54,6 +54,7 @@
               </v-col>
               <v-col cols="8" sm="7" md="8" class="pl-6">
                 <span>{{ props.item.first_name + ' ' + props.item.last_name }}</span>
+                <p class="caption">{{ props.item.bib_number }}</p>
               </v-col>
             </v-row>
           </td>
@@ -123,11 +124,6 @@
             text: 'Name',
             value: 'user',
             width: 150
-          },
-          {
-            text: 'Bib Number',
-            value: 'bib_number',
-            width: 5
           },
           {
             text: 'Email',
