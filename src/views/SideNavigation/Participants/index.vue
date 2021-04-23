@@ -111,7 +111,10 @@
             <v-img v-if="props.item.image_url" :src="props.item.image_url" width="50"/>
           </v-btn>
         </td>
-      </template>
+        </template>
+        <template slot="item.completed_at" slot-scope="props">
+            <td>{{ props.item.completed_at ? formatDate(props.item.completed_at) : '-' }}</td>
+        </template>
         <template slot="item.created_at" slot-scope="props">
           <td>{{ formatDate(props.item.created_at) }}</td>
         </template>

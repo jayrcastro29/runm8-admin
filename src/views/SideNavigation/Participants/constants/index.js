@@ -68,8 +68,8 @@ export const raceInfoHeader = [
     width: 5
   },
   {
-    text: 'Date Registered',
-    value: 'created_at',
+    text: 'Date Completed',
+    value: 'completed_at',
     width: 100
   }
 ]
