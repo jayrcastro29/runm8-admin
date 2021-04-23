@@ -55,7 +55,6 @@ export async function deleteSprint (sprintId) {
 		`/admin/user_activities/sprints/${sprintId}`,
 		'DELETE'
 	)
-	console.log(response)
 	if(response.error){
 		return null;
   }

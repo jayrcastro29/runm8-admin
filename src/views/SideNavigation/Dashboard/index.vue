@@ -182,10 +182,8 @@
         let users = await getUserRankings({ limit, page, gender, category });
         if(users == null) alert('Error getting total users!')
         this.users = users.data
-        console.log(users)
 
         this.totalPages = Math.ceil(users.total_count / limit)
-        console.log(this.totalPages)
         this.isLoading = false
       },
       async updatePage(page){

@@ -14,6 +14,31 @@
 
     <v-card class="my-3">
       <v-row class="mx-2">
+        <v-col lg="6" md="6">
+          <v-row>
+            <v-col lg="6" md="6" class="yellow">
+              <label class="font-weight-black">Total Amount: P {{ formatMoney(eventSummary.total_amount) }} </label>
+            </v-col>
+            <v-col lg="6" md="6" class="blue">
+              <label class="font-weight-black">Total Registrant: {{ eventSummary.total_registrant }} </label>
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col lg="6" md="6">
+          <v-row>
+            <v-col lg="6" md="6" class="green">
+              <label class="font-weight-black"> Paid Registrant: {{ eventSummary.paid_registrant }} </label>
+            </v-col>
+            <v-col lg="6" md="6" class="red">
+              <label class="font-weight-black"> Unpaid Registrant: {{ eventSummary.unpaid_registrant }} </label>
+            </v-col>
+          </v-row>
+        </v-col>
+      </v-row>
+    </v-card>
+
+    <v-card class="my-3">
+      <v-row class="mx-2">
         <v-col lg="8" md="8">
           <v-radio-group
             v-model="view"
@@ -42,7 +67,8 @@
         </v-col>
       </v-row>
     </v-card>
-     <v-container fluid>
+
+    <v-container fluid>
       <v-data-table
         :items="participants"
         :headers="headers"
@@ -172,9 +198,10 @@
 <script>
   import { getEventParticipants, activeRegistration,
     rejectPayment } from '../../../api/participant'
-  import { getEventDetails } from '../../../api/event'
+  import { getEventDetails, getEventSummary } from '../../../api/event'
   import { DateTime } from "luxon";
   import { defaultHeaders, raceInfoHeader, defaultFilters, raceInfoFilter } from './constants'
+  import { formatMoney } from '../../../helper'
 
   export default {
     data () {
@@ -208,7 +235,8 @@
         filters: defaultFilters,
         selectedFilter: '',
         view: 'Registration Info',
-        viewGroup: ['Registration Info', 'Race Info']
+        viewGroup: ['Registration Info', 'Race Info'],
+        eventSummary: null
       }
     },
     methods: {
@@ -270,6 +298,14 @@
       },
       async onViewChange(){
         await this.getEventParticipants()
+      },
+      async getEventSummary(){
+        const event = await getEventSummary(this.eventId);
+        if(event == null) return alert('Error getting event summary!')
+        this.eventSummary = event.data
+      },
+      formatMoney(value){
+        return formatMoney(value);
       }
     },
     async mounted(){
@@ -277,6 +313,7 @@
       this.eventId = id;
       await this.getEventParticipants()
       await this.getEventDetails()
+      await this.getEventSummary();
     }
   }
 </script>

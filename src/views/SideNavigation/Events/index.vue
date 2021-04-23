@@ -168,7 +168,6 @@
         this.$router.push({ name: 'CreateEvent' });
       },
       editEvent(event){
-        console.log(event)
         this.$router.push({ name: 'EditEvent', params: { event }});
       }
     },

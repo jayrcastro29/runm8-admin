@@ -32,3 +32,15 @@ export async function createEvent(params){
 
 	return response.data
 }
+
+export async function getEventSummary (eventId) {
+	const response = await axios(
+		`/admin/events/${eventId}/summary`,
+		'GET'
+	)
+	if(response.error){
+		return null;
+  }
+  
+	return response.data
+}

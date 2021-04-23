@@ -182,7 +182,6 @@
         const event = await getUserDetails(this.userId);
         if(event == null) return alert('Error getting user details!')
         this.userDetails = event.data
-        console.log(this.userDetails.avatar_url)
       },
       async getAllRuns(){
         let { limit, page, userId } = this;
