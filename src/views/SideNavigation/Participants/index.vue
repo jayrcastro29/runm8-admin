@@ -30,7 +30,7 @@
               <label class="font-weight-black"> Paid Registrant: {{ eventSummary.paid_registrant }} </label>
             </v-col>
             <v-col lg="6" md="6" class="red">
-              <label class="font-weight-black"> Unpaid Registrant: {{ eventSummary.unpaid_registrant }} </label>
+              <label class="font-weight-black"> Unpaid Registrant: {{ eventSummary.total_registrant - eventSummary.paid_registrant }} </label>
             </v-col>
           </v-row>
         </v-col>
