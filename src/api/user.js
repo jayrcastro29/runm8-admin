@@ -12,6 +12,32 @@ export async function getTotalUser () {
 	return response.data.user_total
 }
 
+export async function getNewUsers () {
+	const response = await axios(
+		`/admin/users/new_users`,
+		'GET'
+	)
+
+	if(response.error){
+		return null;
+  }
+
+	return response.data
+}
+
+export async function getUserRegAnalytics () {
+	const response = await axios(
+		`/admin/users/user_analytics`,
+		'GET'
+	)
+
+	if(response.error){
+		return null;
+  }
+
+	return response.data
+}
+
 export async function getUsers ({ limit, page, role = 'user', active, user }) {
 	const response = await axios(
 		`/admin/users?limit=${limit}&page=${page}&role=${role}&active=${active}&user=${user}`,

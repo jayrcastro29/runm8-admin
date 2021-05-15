@@ -13,6 +13,7 @@ import ParticipantRewards from '@/views/SideNavigation/Participants/participant_
 import RunHistory from '@/views/SideNavigation/RunHistory/index.vue'
 import CreateEvent from '@/views/SideNavigation/Events/create.vue'
 import EditEvent from '@/views/SideNavigation/Events/edit.vue'
+import Leaderboards from '@/views/SideNavigation/Leaderboards'
 import { getProfile } from '../api/auth'
 
 Vue.use(Router)
@@ -144,6 +145,17 @@ const routes = [
     name: 'EditEvent',
     components: {
       default: EditEvent,
+      sidebar: SideNavigation
+    },
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/leaderboards',
+    name: 'Leaderboards',
+    components: {
+      default: Leaderboards,
       sidebar: SideNavigation
     },
     meta: {

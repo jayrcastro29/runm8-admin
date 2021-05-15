@@ -60,6 +60,7 @@
         items: [
           { title: 'Dashboard', icon: 'home.png', path: '/dashboard' },
           { title: 'Users', icon: 'my-schedule.png', path: '/users' },
+          { title: 'Leaderboards', icon: 'time.png', path: '/leaderboards' },
           { title: 'Events', icon: 'calendar.png', path: '/events' },
           { title: 'Rewards', icon: 'my-leaves.png', path: '/rewards' },
           { title: 'Announcements', icon: 'time.png', path: '/announcements' },
