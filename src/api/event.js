@@ -42,5 +42,18 @@ export async function getEventSummary (eventId) {
 		return null;
   }
   
-	return response.data
+	return response.data	
+}
+
+export async function extractFinishers (eventId) {
+	const response = await axios(
+		`/admin/events/${eventId}/extract_finishers`,
+		'GET'
+	)
+	if(response.error){
+		return null;
+  }
+	console.log(response)
+  
+	return response
 }

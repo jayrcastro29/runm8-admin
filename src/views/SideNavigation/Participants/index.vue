@@ -39,7 +39,7 @@
 
     <v-card class="my-3">
       <v-row class="mx-2">
-        <v-col lg="8" md="8">
+        <v-col lg="5" md="5">
           <v-radio-group
             v-model="view"
             row
@@ -54,7 +54,7 @@
             ></v-radio>
           </v-radio-group>
         </v-col>
-        <v-col lg="4" md="4">
+        <v-col lg="5" md="5">
           <v-select
             light
             color='white'
@@ -64,6 +64,16 @@
             v-model="selectedFilter"
             v-on:input="getEventParticipants"
           ></v-select>
+        </v-col>
+        <v-col lg="2" md="2">
+          <v-btn
+            color="yellow"
+            v-on:click="extractFinishers()"
+          >
+            <v-icon>
+              mdi-microsoft-excel
+            </v-icon>
+          </v-btn>
         </v-col>
       </v-row>
     </v-card>
@@ -201,7 +211,7 @@
 <script>
   import { getEventParticipants, activeRegistration,
     rejectPayment } from '../../../api/participant'
-  import { getEventDetails, getEventSummary } from '../../../api/event'
+  import { getEventDetails, getEventSummary, extractFinishers } from '../../../api/event'
   import { DateTime } from "luxon";
   import { defaultHeaders, raceInfoHeader, defaultFilters, raceInfoFilter } from './constants'
   import { formatMoney } from '../../../helper'
@@ -309,6 +319,11 @@
       },
       formatMoney(value){
         return formatMoney(value);
+      },
+      async extractFinishers(){
+        const excel = await extractFinishers(this.eventId);
+        if(excel === null) return alert('Error getting excel of finishers!')
+        window.open(excel.data.url)
       }
     },
     async mounted(){
