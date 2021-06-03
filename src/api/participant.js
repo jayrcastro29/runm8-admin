@@ -1,8 +1,8 @@
 import axios from './axios'
 
-export async function getEventParticipants ({ id, limit, page, status, view }) {
+export async function getEventParticipants ({ id, limit, page, status, view, user }) {
 	const response = await axios(
-		`/admin/events/${id}/participants?limit=${limit}&page=${page}&status=${status}&view=${view}`,
+		`/admin/events/${id}/participants?limit=${limit}&page=${page}&status=${status}&view=${view}&user=${user}`,
 		'GET'
 	)
 	if(response.error){

@@ -39,7 +39,7 @@
 
     <v-card class="my-3">
       <v-row class="mx-2">
-        <v-col lg="5" md="5">
+        <v-col lg="3" md="3">
           <v-radio-group
             v-model="view"
             row
@@ -54,7 +54,17 @@
             ></v-radio>
           </v-radio-group>
         </v-col>
-        <v-col lg="5" md="5">
+        <v-col md="5">
+          <v-text-field
+            v-model="userSearchKey"
+            append-icon="mdi-magnify"
+            v-on:input="getEventParticipants"
+            label="Search (Name, Bib Number, Mobile Number)"
+            single-line
+            hide-details
+          ></v-text-field>
+        </v-col>
+        <v-col lg="3" md="3">
           <v-select
             light
             color='white'
@@ -65,7 +75,7 @@
             v-on:input="getEventParticipants"
           ></v-select>
         </v-col>
-        <v-col lg="2" md="2">
+        <v-col lg="1" md="1">
           <v-btn
             color="yellow"
             v-on:click="extractFinishers()"
@@ -249,7 +259,8 @@
         selectedFilter: '',
         view: 'Registration Info',
         viewGroup: ['Registration Info', 'Race Info'],
-        eventSummary: null
+        eventSummary: null,
+        userSearchKey: null
       }
     },
     methods: {
@@ -260,13 +271,14 @@
         this.items[0].text = event.data.title;
       },
       async getEventParticipants(){
-        let { limit, page, eventId, selectedFilter } = this;
+        let { limit, page, eventId, selectedFilter, userSearchKey } = this;
         let status = selectedFilter ? selectedFilter.toLowerCase() : '';
         let view;
+        let user = this.isMobileNumber(userSearchKey);
         view = this.view === 'Race Info' ? 'race' : ''
         this.headers = this.view === 'Race Info' ? raceInfoHeader : defaultHeaders
         this.filters = this.view === 'Race Info' ? raceInfoFilter : defaultFilters
-        const participants = await getEventParticipants({ id: eventId, limit, page, status, view })
+        const participants = await getEventParticipants({ id: eventId, limit, page, status, view, user })
         if(participants == null) return alert('Error getting participants!')
         this.participants = participants.data
         this.totalPages = Math.ceil(participants.total_count / limit)
@@ -300,11 +312,13 @@
           const res = await activeRegistration(regCode)
           if(res === null) alert(`A problem occured while activating participant's registration.`)
           await this.getEventParticipants();
+          await this.getEventSummary();
           this.openConfirmation = false
           return alert(res.message)
         }
         const res = await rejectPayment(regCode)
         await this.getEventParticipants()
+        await this.getEventSummary();
         if(res === null) alert(`A problem occured while invalidating participant's payment proof.`)
         this.openConfirmation = false
         return alert(res.message)
@@ -324,6 +338,16 @@
         const excel = await extractFinishers(this.eventId);
         if(excel === null) return alert('Error getting excel of finishers!')
         window.open(excel.data.url)
+      },
+      isMobileNumber(value){
+        if(value === null ) return ''
+        if(value.substr(0, 3) === '+63'){
+          return value.slice(3)
+        }
+        if(value.substr(0, 2) === '09'){
+          return value.slice(1)
+        }
+        return value
       }
     },
     async mounted(){
