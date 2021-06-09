@@ -57,3 +57,16 @@ export async function extractFinishers (eventId) {
   
 	return response
 }
+
+export async function extractParticipants (eventId) {
+	const response = await axios(
+		`/admin/events/${eventId}/extract_participants`,
+		'GET'
+	)
+	if(response.error){
+		return null;
+  }
+	console.log(response)
+  
+	return response
+}

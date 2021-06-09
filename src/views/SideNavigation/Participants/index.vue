@@ -39,7 +39,7 @@
 
     <v-card class="my-3">
       <v-row class="mx-2">
-        <v-col lg="3" md="3">
+        <v-col lg="2" md="2">
           <v-radio-group
             v-model="view"
             row
@@ -64,7 +64,7 @@
             hide-details
           ></v-text-field>
         </v-col>
-        <v-col lg="3" md="3">
+        <v-col lg="2" md="2">
           <v-select
             light
             color='white'
@@ -75,15 +75,29 @@
             v-on:input="getEventParticipants"
           ></v-select>
         </v-col>
-        <v-col lg="1" md="1">
-          <v-btn
-            color="yellow"
-            v-on:click="extractFinishers()"
-          >
-            <v-icon>
-              mdi-microsoft-excel
-            </v-icon>
-          </v-btn>
+        <v-col lg="2" md="2">
+          <v-row>
+            <v-col lg="6" md="6">
+              <v-btn
+                color="yellow"
+                v-on:click="extractFinishers()"
+              >
+                <v-icon>
+                  mdi-microsoft-excel
+                </v-icon>
+              </v-btn>
+            </v-col>
+            <v-col lg="6" md="6">
+              <v-btn
+                color="green"
+                v-on:click="extractParticipants()"
+              >
+                <v-icon>
+                  mdi-microsoft-excel
+                </v-icon>
+              </v-btn>
+            </v-col>
+          </v-row>
         </v-col>
       </v-row>
     </v-card>
@@ -221,7 +235,7 @@
 <script>
   import { getEventParticipants, activeRegistration,
     rejectPayment } from '../../../api/participant'
-  import { getEventDetails, getEventSummary, extractFinishers } from '../../../api/event'
+  import { getEventDetails, getEventSummary, extractFinishers, extractParticipants } from '../../../api/event'
   import { DateTime } from "luxon";
   import { defaultHeaders, raceInfoHeader, defaultFilters, raceInfoFilter } from './constants'
   import { formatMoney } from '../../../helper'
@@ -348,7 +362,12 @@
           return value.slice(1)
         }
         return value
-      }
+      },
+       async extractParticipants(){
+        const excel = await extractParticipants(this.eventId);
+        if(excel === null) return alert('Error getting excel of finishers!')
+        window.open(excel.data.url)
+      },
     },
     async mounted(){
       let { id } = this.$route.params
