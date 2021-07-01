@@ -103,7 +103,6 @@
             <v-date-picker
               locale="en-in"
               :min="minDate"
-              :max="maxDate"
               v-model="dates[n-1]"
               no-title
               @input="fromDateMenu[n-1] = false"
@@ -181,8 +180,7 @@
           'End Date'
         ],
         fromDateMenu: [false, false, false, false],
-        minDate: "2021-01-04",
-        maxDate: "2021-08-30",
+        minDate: new Date().toISOString().slice(0,10),
         times: ['00:00:00', '00:00:00', '00:00:00', '00:00:00'],
         dates: [],
         valid: false,
