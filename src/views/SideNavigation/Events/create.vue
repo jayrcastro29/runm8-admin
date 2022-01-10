@@ -185,6 +185,7 @@
         dates: [],
         valid: false,
         errors: [],
+        imgPos: 0
       }
     },
     methods: {
@@ -222,6 +223,8 @@
         }
         const data = await uploadImages({ type: 'event', files: Array.from(files) })
         if(data.error) return alert(data.error)
+        this.imgPos++;
+        data[0].position = this.imgPos;
         this.eventImages = [...this.eventImages, ...data]
         this.uploadingImages = false
         this.valid = true
